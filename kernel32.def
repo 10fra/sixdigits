@@ -1,0 +1,16 @@
+LIBRARY kernel32.dll
+EXPORTS
+CloseHandle
+CreateFileA
+ExitProcess
+FlushFileBuffers
+GetCommandLineA
+GetConsoleMode
+GetEnvironmentVariableA
+GetLastError
+GetStdHandle
+GetSystemTimeAsFileTime
+MoveFileExA
+ReadFile
+SetConsoleMode
+WriteFile
