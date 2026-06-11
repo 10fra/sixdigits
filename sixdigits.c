@@ -1,7 +1,16 @@
 /* sixdigits: time-based one-time passwords (RFC 6238) kept in one encrypted text file.
  *
- * Uses no library, including the C library. See README.md for the file format.
+ * Uses no library, including the C library. Codes use SHA-1, six digits, and 30 seconds.
  * Every cryptographic step uses HMAC-SHA1, which TOTP already requires.
+ *
+ * The file is ~/.sixdigits, or the one named by SIXDIGITS_FILE. It is Base32 text of:
+ *   salt        16 random bytes, new for every save
+ *   ciphertext  plaintext XOR keystream
+ *   tag         first 16 bytes of HMAC-SHA1(key, salt + ciphertext)
+ *
+ * key        PBKDF2-HMAC-SHA1(passphrase, salt), 2097152 rounds, 20 bytes
+ * keystream  HMAC-SHA1(key, n) for n = 0, 1, 2... as four little-endian bytes
+ * plaintext  for each site: name length (1 byte), secret length (1 byte), name, secret
  */
 
 typedef unsigned char u8;
