@@ -2,7 +2,7 @@
 
 A tiny terminal program that makes two-factor login codes.
 
-[Download it](https://10fra.github.io/sixdigits/), unzip it, and put it on your `PATH`.
+[Download it](https://10fra.github.io/sixdigits/) and put it on your `PATH`.
 
 ```text
 sixdigits add github      add a site

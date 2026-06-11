@@ -30,9 +30,12 @@ done
 "$zig" lld-link /entry:mainCRTStartup /subsystem:console /nodefaultlib /opt:ref /merge:.rdata=.text \
     /out:build/windows/sixdigits.exe "$objects/windows.o" "$objects/kernel32.lib" "$objects/bcrypt.lib"
 
-# One archive for each system, which keeps the program name and the execute permission.
-for system in mac linux windows; do
-    (cd "build/$system" && [ -n "$(ls)" ] && zip -q -X -FS "../sixdigits-$system.zip" sixdigits*)
-done
+# The downloads. The archives keep the execute permission.
+if [ -e build/mac/sixdigits ]; then
+    zip -q -X -j -FS build/sixdigits.zip build/mac/sixdigits
+fi
+COPYFILE_DISABLE=1 tar --no-xattrs --format=ustar --owner=0 --group=0 \
+    -czf build/sixdigits.tar.gz -C build/linux sixdigits
+cp build/windows/sixdigits.exe build/sixdigits.exe
 
-wc -c build/*/sixdigits* build/*.zip
+wc -c build/*/sixdigits* build/sixdigits.*
