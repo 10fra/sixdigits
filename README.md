@@ -52,3 +52,7 @@ The file is Base32 text. It decodes to three fields:
 The key is PBKDF2-HMAC-SHA1 of the passphrase and salt, with 2,097,152 rounds and 20 bytes of output. The keystream is HMAC-SHA1 of a block number. Block numbers start at zero and use four little-endian bytes. Combine the keystream and ciphertext with XOR to get the plaintext. The tag is the first 16 bytes of HMAC-SHA1 over the salt and ciphertext.
 
 The plaintext holds one record per site: name length in one byte, secret length in one byte, name, and secret. `test_end_to_end.py` contains a second implementation in Python.
+
+## License
+
+[MIT](LICENSE)
