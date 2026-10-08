@@ -7,12 +7,19 @@
 <meta name="description" content="A tiny terminal program that makes two-factor login codes.">
 <link rel="icon" href="favicon.ico">
 <style>
-body { margin: 2em auto; max-width: 32em; padding: 0 1em; background: #c0c0c0; color: #000; font: 1.2em/1.4 "Times New Roman", Times, serif; text-align: center; }
+body { margin: 2em auto; max-width: 42em; padding: 0 1em; background: #c0c0c0; color: #000; font: 1.2em/1.4 "Times New Roman", Times, serif; text-align: center; }
 h1 { margin: 0 0 .5em; font-size: 2em; }
 #count { display: inline-block; padding: 2px; border: 3px inset #fff; background: #000; color: #fff; font: bold 2.6em/1.3 "Courier New", Courier, monospace; }
 #count b { display: inline-block; width: 1em; }
 #count b + b { border-left: 1px solid #666; }
-pre { width: 21em; max-width: 100%; box-sizing: border-box; margin: 1.5em auto 0; padding: .6em .8em; overflow: auto; border: 3px inset #fff; background: #000; color: #fff; font: .85em/1.35 "Courier New", Courier, monospace; text-align: left; }
+#count + p { max-width: 32em; margin: 1em auto; }
+#versions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5em 2.5em; }
+#versions > div { max-width: 100%; }
+h2 { margin: 0; font-size: 1.3em; }
+h2 + p { margin: .2em 0 .8em; }
+pre, img { display: block; width: 343px; height: 224px; max-width: 100%; box-sizing: border-box; margin: 0 auto 20px; border: 3px inset #fff; background: #000; }
+img { height: auto; }
+pre { padding: 9px 13px; overflow: auto; color: #fff; font: 16px/22px "Courier New", Courier, monospace; text-align: left; }
 hr { margin: 1.5em 0; }
 table { margin: 0 auto; }
 td { padding: .4em .8em; text-align: left; }
@@ -25,6 +32,11 @@ a:visited { color: #551a8b; }
 <h1>sixdigits</h1>
 <div id="count" role="img" aria-label="Download counter"><b>-</b><b>-</b><b>-</b><b>-</b><b>-</b><b>-</b></div>
 <p>A tiny terminal program that makes two-factor login codes, like Google Authenticator. Your keys stay in one small encrypted file.</p>
+<hr>
+<div id="versions">
+<div>
+<h2>Commands only</h2>
+<p>Show one code at a time.</p>
 <pre>$ sixdigits add github
 Passphrase:
 Repeat passphrase:
@@ -34,14 +46,25 @@ $ sixdigits github
 Passphrase:
 494958
 $ &#9608;</pre>
-<hr>
 <table border="1">
 <tr><td><a href="https://github.com/10fra/sixdigits/releases/latest/download/sixdigits.zip">Mac</a><td>Apple silicon<td>4 KB
 <tr><td><a href="https://github.com/10fra/sixdigits/releases/latest/download/sixdigits.exe">Windows</a><td>64-bit<td>6 KB
 <tr><td><a href="https://github.com/10fra/sixdigits/releases/latest/download/sixdigits.tar.gz">Linux</a><td>Intel or AMD<td>3 KB
 </table>
+</div>
+<div>
+<h2>Commands and screen</h2>
+<p>Also see every code at once.</p>
+<img src="screen.png" width="343" height="224" alt="A terminal with a list of sites. Each has a six-digit code with an underline that shows the time left. The github row is selected.">
+<table border="1">
+<tr><td><a href="https://github.com/10fra/sixdigits/releases/latest/download/sixdigits-tui.zip">Mac</a><td>Apple silicon<td>5 KB
+<tr><td><a href="https://github.com/10fra/sixdigits/releases/latest/download/sixdigits-tui-windows.zip">Windows</a><td>64-bit<td>5 KB
+<tr><td><a href="https://github.com/10fra/sixdigits/releases/latest/download/sixdigits-tui.tar.gz">Linux</a><td>Intel or AMD<td>4 KB
+</table>
+</div>
+</div>
 <hr>
-<p>Version 1.0. <a href="https://github.com/10fra/sixdigits#readme">Instructions and source code</a></p>
+<p>Version 1.1. <a href="https://github.com/10fra/sixdigits#readme">Instructions and source code</a></p>
 <script>
 fetch("https://api.github.com/repos/10fra/sixdigits/releases")
   .then(function (response) { return response.json(); })
