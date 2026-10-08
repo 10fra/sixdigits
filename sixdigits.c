@@ -266,6 +266,24 @@ static int encode(u8 *out, const u8 *in, int n) {
     return size;
 }
 
+/* ---- Codes ---- */
+
+/* record points at one site in the plaintext. */
+static void generate(const u8 *record, u64 step, u8 *code) {
+    u32 key[10];
+    u8 counter[8], digest[DIGEST];
+    for (int i = 8; i--; step >>= 8) counter[i] = step;
+    set_key(key, record + 2 + record[0], record[1]);
+    hmac(key, counter, 8, digest);
+    u8 *p = digest + (digest[19] & 15);
+    u32 value = (u32)(p[0] & 127) << 24 | p[1] << 16 | p[2] << 8 | p[3];
+    for (int i = 6; i--; value /= 10) code[i] = '0' + value % 10;
+}
+
+#ifdef SCREEN
+#include "screen.c"
+#endif
+
 /* ---- Command line ---- */
 
 static int ask(const char *prompt, u8 *out, int limit) {
@@ -287,7 +305,7 @@ static int ask(const char *prompt, u8 *out, int limit) {
 static void run(int argc, char **argv) {
     u32 passphrase[10], key[10];
     u8 line[MAX_LINE], again[MAX_LINE], digest[DIGEST], *data = blob + SALT, *record, *found = 0;
-    char code[7];
+    u8 code[7];
     int add = argc == 3 && same(argv[1], "add", 4);
     int remove = argc == 3 && same(argv[1], "remove", 7);
     const char *name = argc > 1 ? argv[argc - 1] : "";
@@ -326,6 +344,9 @@ static void run(int argc, char **argv) {
         crypt(key, data, size);
     }
 
+#ifdef SCREEN
+    if (!name_size) screen(data, data + size);   /* returns only without a terminal */
+#endif
     for (record = data; record < data + size; record += 2 + record[0] + record[1]) {
         if (!name_size) { output(1, record + 2, record[0]); print(1, "\n"); }
         else if (record[0] == name_size && same(record + 2, name, name_size)) { found = record; break; }
@@ -345,14 +366,7 @@ static void run(int argc, char **argv) {
     }
     if (!found) die("No such name");
 
-    u64 step = now() / 30;
-    u8 counter[8];
-    for (int i = 8; i--; step >>= 8) counter[i] = step;
-    set_key(key, found + 2 + found[0], found[1]);
-    hmac(key, counter, 8, digest);
-    u8 *p = digest + (digest[19] & 15);
-    u32 value = (u32)(p[0] & 127) << 24 | p[1] << 16 | p[2] << 8 | p[3];
-    for (int i = 6; i--; value /= 10) code[i] = '0' + value % 10;
+    generate(found, now() / 30, code);
     code[6] = '\n';
 
     if (remove) {

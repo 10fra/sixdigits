@@ -6,11 +6,14 @@ ExitProcess
 FlushFileBuffers
 GetCommandLineA
 GetConsoleMode
+GetConsoleScreenBufferInfo
 GetEnvironmentVariableA
 GetLastError
 GetStdHandle
 GetSystemTimeAsFileTime
 MoveFileExA
+ReadConsoleInputA
 ReadFile
 SetConsoleMode
+WaitForSingleObject
 WriteFile
